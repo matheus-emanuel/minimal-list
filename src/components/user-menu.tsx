@@ -7,10 +7,12 @@ export function UserMenu({
   displayName,
   email,
   avatarUrl,
+  isSysadmin,
 }: {
   displayName: string | null
   email: string
   avatarUrl: string | null
+  isSysadmin: boolean
 }) {
   const greetingName = displayName || email
 
@@ -40,6 +42,11 @@ export function UserMenu({
         <Link href="/perfil" className="block rounded px-2 py-1.5 text-strong hover:bg-canvas">
           Perfil
         </Link>
+        {isSysadmin && (
+          <Link href="/admin" className="block rounded px-2 py-1.5 text-strong hover:bg-canvas">
+            Administração
+          </Link>
+        )}
         <form action={signOut}>
           <button type="submit" className="block w-full rounded px-2 py-1.5 text-left text-strong hover:bg-canvas">
             Sair
