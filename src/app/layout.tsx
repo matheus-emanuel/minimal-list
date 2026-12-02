@@ -48,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     displayName={profile?.display_name ?? null}
                     email={user.email ?? ''}
                     avatarUrl={profile?.avatar_url ?? null}
+                    isSysadmin={profile?.role === 'sysadmin'}
                   />
                 ) : (
                   <Link href="/login" className="text-muted hover:text-strong">
